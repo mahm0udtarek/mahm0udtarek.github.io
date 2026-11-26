@@ -1,4 +1,4 @@
-// --- 1. CONFIGURATION DATA ---
+﻿// --- 1. CONFIGURATION DATA ---
 const profileData = {
     showDemoLabel: false,
     name: "Mahmoud Tarek",
@@ -127,12 +127,13 @@ const profileData = {
                 "Investigate technical issues and coordinate with relevant teams when escalation is required."
             ],
             skills: [
-                "Windows 10/11",
+                "Jira Ticketing System",
+                "PDQ Deploy & Inventory Management",
                 "Hardware & Software Troubleshooting",
                 "IT Support & Incident Management",
                 "Network Troubleshooting",
                 "Microsoft Office Applications",
-                "Active Directory Fundamentals"
+                "Active Directory"
             ]
         }
     ],
@@ -156,28 +157,28 @@ const profileData = {
             type: 'Certification',
             year: '2025 – In-Progress',
             title: 'FortiGate NSE4',
-            institution: 'CPT-Nuggets',
+            institution: 'Youtube',
             details: 'Firewall configuration and administration.'
         },
         {
             type: 'Certification',
             year: '2024',
             title: 'MCSA',
-            institution: 'Tshoot',
+            institution: 'Tshoot Academy',
             details: 'Microsoft Server administration.'
         },
         {
             type: 'Certification',
             year: '2022',
             title: 'CCNP Security',
-            institution: 'Tshoot',
+            institution: 'Tshoot Academy',
             details: 'Cisco security core technologies.'
         },
         {
             type: 'Certification',
             year: '2021',
             title: 'CCNA 200-301 v1.1',
-            institution: 'Tshoot',
+            institution: 'Tshoot Academy',
             details: 'Foundational networking.'
         },
     ],
