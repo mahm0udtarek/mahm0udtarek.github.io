@@ -1,11 +1,11 @@
 // --- 1. CONFIGURATION DATA ---
 const profileData = {
-    showDemoLabel: true,
+    showDemoLabel: false,
     name: "Mahmoud Tarek",
     title: "Network and Security Engineer",
     email: "mahmoud.tariek7@gmail.com",
     linkedin: "https://www.linkedin.com/in/mahm0udtarek/",
-    github: "https://github.com/houda71",
+    github: "https://github.com/mahm0udtarek",
     location: "Egypt",
     tagline: "Driven Engineer with hands-on FortiGate, CCNP Security, and CCNA skills, eager to apply expertise in security operations and network infrastructure.",
     summary: `<p>Electronics and Communications Engineer currently working as an <strong class="text-white font-semibold">IT Specialist at Intelcia</strong>, with practical experience in IT support, hardware and software troubleshooting, and network connectivity support.</p>
@@ -1048,6 +1048,35 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.querySelectorAll('.reveal').forEach(el => {
         observer.observe(el);
+    });
+
+    // --- Footer year ---
+    const yr = document.getElementById('year');
+    if (yr) yr.textContent = new Date().getFullYear();
+
+    // --- Scroll progress, back-to-top, active nav link ---
+    const bar = document.getElementById('scroll-progress');
+    const toTop = document.getElementById('to-top');
+    const navLinks = Array.from(document.querySelectorAll('.nav-link[href^="#"]'));
+    const sections = navLinks.map(l => document.querySelector(l.getAttribute('href'))).filter(Boolean);
+    function onScroll() {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        if (bar) bar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+        if (toTop) toTop.classList.toggle('show', window.scrollY > 600);
+        let current = null;
+        sections.forEach(s => { if (s.getBoundingClientRect().top <= 120) current = s.id; });
+        navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + current));
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    if (toTop) toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // --- Copy email ---
+    const copyBtn = document.getElementById('copy-email');
+    if (copyBtn) copyBtn.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(profileData.email); copyBtn.textContent = 'Copied'; }
+        catch (e) { copyBtn.textContent = profileData.email; }
+        setTimeout(() => { copyBtn.textContent = 'Copy email'; }, 2000);
     });
 
     // Smooth Scroll for Nav
